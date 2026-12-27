@@ -15,7 +15,7 @@ class TicketResponse(CreateTicket):
 def health():
     return {"status": "ok"}
 
-@app.post("/tickets", response_model= TicketResponse)
+@app.post("/tickets", response_model= TicketResponse, status_code= 201)
 def ticket(ticket: CreateTicket):
     return {"customer_email": ticket.customer_email,
              "problem": ticket.problem,
